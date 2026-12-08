@@ -1948,6 +1948,7 @@ export default function App() {
         {activeTab === 'join' && (
           <div className="content-box join-page">
             <h2 className="section-title">Join Our Team</h2>
+            <p className="join-no-meetings">No mandatory/regular meetings.</p>
             <p className="join-intro">
               The Hilltop Horizon Review is entirely run by high schoolers. We look for passionate, dedicated individuals who want to help shape our global literary community. Open to teens ages 11–19. Link to apply coming soon...
             </p>
@@ -1960,7 +1961,7 @@ export default function App() {
                 onToggle={() => toggleRole('poetry')}
               >
                 <p className="join-role-text">Number of this position available: Two. Edits poetry submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Communicates and works together with fellow poetry editors to select a collection of poems to be published each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in poetry is a required minimum. Experience editing poetry is a definete plus. Willingsness to work and communicate with fellow editors. Come consistently to meetings. & more.</p>
+                <p className="join-role-text">Recommended qualifications: Experience in poetry is a required minimum. Experience editing poetry is a definete plus. Willingness to work and communicate with fellow editors. & more.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
@@ -1969,7 +1970,7 @@ export default function App() {
                 onToggle={() => toggleRole('fiction')}
               >
                 <p className="join-role-text">Number of this position available: One. Edits fiction submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Communicates and works together with fellow fiction editors to select a collection of fiction pieces to be published each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in fiction is a required minimum. Experience editing fiction is a definete plus. Willingsness to work and communicate with fellow editors. Come consistently to meetings. & more.</p>
+                <p className="join-role-text">Recommended qualifications: Experience in fiction is a required minimum. Experience editing fiction is a definete plus. Willingness to work and communicate with fellow editors. & more.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
@@ -1986,7 +1987,7 @@ export default function App() {
                 onToggle={() => toggleRole('art')}
               >
                 <p className="join-role-text">Number of this position available: One. Reviews artwork submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Works to select pieces to be published in each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in art is a required minimum. Experience reviewing, judging, and providing feedback on artwork is a definete plus, as well as experience in a variety of mediums. Willingsness to work and communicate with fellow editors. Come consistently to meetings. & more.</p>
+                <p className="join-role-text">Recommended qualifications: Experience in art is a required minimum. Experience reviewing, judging, and providing feedback on artwork is a definete plus, as well as experience in a variety of mediums. Willingness to work and communicate with fellow editors. & more.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
@@ -1995,7 +1996,7 @@ export default function App() {
                 onToggle={() => toggleRole('intl')}
               >
                 <p className="join-role-text">Number of this position available: As many as possible (NOT U.S.A., China, Japan, or South Korea). Builds regional networks, handles promotion in region, and coordinates translation or regional features abroad.</p>
-                <p className="join-role-text">Recommended Qualifications: MUST be living in a nation that The Hilltop Horizon Review does NOT have an international representative in. Fluency in the nation's language. Experience with creating promotional materials. Does not necessarily require coming to meetings because of time zone differences.</p>
+                <p className="join-role-text">Recommended Qualifications: MUST be living in a nation that The Hilltop Horizon Review does NOT have an international representative in. Fluency in the nation's language. Experience with creating promotional materials. & more.</p>
               </GuidelinesSection>
             </div>
 
