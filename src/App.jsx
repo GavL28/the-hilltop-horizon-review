@@ -114,6 +114,8 @@ const PAGE_TITLES = {
   admin: 'Admin',
 };
 
+const EXCEPTIONAL_VOICE_AWARDS_TITLE = 'Exceptional Voice Awards --- Third Issue';
+
 // "August 3rd" style date for announcements (D1 stores timestamps in UTC)
 function formatAnnouncementDate(dateStr) {
   const d = new Date(String(dateStr).replace(' ', 'T') + 'Z');
@@ -130,6 +132,12 @@ function formatBlogDate(dateStr) {
   const d = new Date(dateStr);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+function truncateWords(text, maxWords = 7) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length <= maxWords) return words.join(' ');
+  return `${words.slice(0, maxWords).join(' ')}…`;
 }
 
 function readBlogImage(file) {
@@ -893,6 +901,12 @@ export default function App() {
     ...(pastIssues || []).map((issue) => ({ ...issue, isCurrent: false })),
   ];
 
+  const aboutStats = ABOUT_STATS.map((stat) =>
+    stat.label.toLowerCase() === 'nations reached'
+      ? { ...stat, value: String(reachedNations.size) }
+      : stat
+  );
+
   function handleSelectIssueToEdit(issueId) {
     const issue = allIssuesForAdmin.find((i) => i.id === issueId);
     if (!issue) return;
@@ -909,6 +923,17 @@ export default function App() {
   const openBlogPost = (post) => {
     setSelectedBlogPost(post);
     setActiveTab('blog-post');
+  };
+
+  const openExceptionalVoiceAwards = () => {
+    const awardsPost = blogPosts.find(
+      (post) => (post.title || '').trim().toLowerCase() === EXCEPTIONAL_VOICE_AWARDS_TITLE.toLowerCase()
+    );
+    if (awardsPost) {
+      openBlogPost(awardsPost);
+      return;
+    }
+    setActiveTab('blog');
   };
 
   const resetBlogForm = () => {
@@ -1131,9 +1156,6 @@ export default function App() {
           <section className="container" style={{ paddingTop: '15px' }}>
           <div className="hero-banner">
             <div className="hero-copy">
-              <div className="hero-badge">
-                Ages 11-19 • Specific, detailed, and in-depth feedback for every single piece you submit.
-              </div>
               <h1 className="hero-headline">
                 Where emerging voices meet the <em className="orange-word horizon-word">horizon</em>.
               </h1>
@@ -1144,14 +1166,17 @@ export default function App() {
                 <button className="hero-cta-primary" onClick={() => setActiveTab('digital-magazine')}>
                   Read the Current Release <span aria-hidden="true">→</span>
                 </button>
-                <button className="hero-cta-secondary" onClick={() => setActiveTab('submit-links')}>
+                <button className="hero-cta-open-call" onClick={() => setActiveTab('submit-links')}>
                   Open Call for Original Work
                 </button>
               </div>
+              <button type="button" className="hero-awards-link" onClick={openExceptionalVoiceAwards}>
+                Exceptional Voice Awards: Learn More <span aria-hidden="true">→</span>
+              </button>
               {announcements.length > 0 && (
                 <div className="hero-announcement">
                   <span className="hero-announcement-label">📢 Latest Announcement</span>
-                  <span>{announcements[0].message}</span>
+                  <span>{truncateWords(announcements[0].message)}</span>
                 </div>
               )}
             </div>
@@ -1181,7 +1206,7 @@ export default function App() {
             <div className="home-stats-layout">
               <div className="home-stats-boxes">
                 <div className="about-stats-row">
-                  {ABOUT_STATS.map((stat) => (
+                  {aboutStats.map((stat) => (
                     <div className={stat.highlight ? 'stat-box stat-box-highlight' : 'stat-box'} key={stat.label}>
                       <div className="stat-value">{stat.value}</div>
                       <div className="stat-label">{stat.label}</div>
@@ -1320,7 +1345,7 @@ export default function App() {
               </div>
             </div>
             <div className="about-stats-row about-page-stats">
-              {ABOUT_STATS.map((stat) => (
+              {aboutStats.map((stat) => (
                 <div className={stat.highlight ? 'stat-box stat-box-highlight' : 'stat-box'} key={stat.label}>
                   <div className="stat-value">{stat.value}</div>
                   <div className="stat-label">{stat.label}</div>
