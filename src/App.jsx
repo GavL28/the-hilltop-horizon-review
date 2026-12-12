@@ -334,10 +334,11 @@ const ABOUT_STATS = [
   { value: '$0', label: 'Submission is free', detail: 'Accessible to everyone' },
   { value: '7', label: 'Nations reached', detail: 'A global community and readership.' },
   { value: '2 Day Max', label: 'Communication response time', detail: 'We value your time' },
-  { value: '87', label: 'pages', detail: 'of feedback given' },
+  { value: '110', label: 'pages', detail: 'of feedback given' },
 ];
 
-const SUBMISSIONS_RECEIVED = 87;
+const SUBMISSIONS_RECEIVED = 110;
+const ISSUE_TWO_URL = 'https://heyzine.com/flip-book/0a2f43e29a.html';
 
 const countryNameFormatter = typeof Intl.DisplayNames === 'function'
   ? new Intl.DisplayNames(['en'], { type: 'region' })
@@ -410,7 +411,7 @@ function FeedbackCarousel() {
 
 const TIMELINE_EVENTS = [
   { short: 'Nov 1st', label: 'Issue Three Open Call', date: new Date(2026, 10, 1) },
-  { short: 'Dec 26', label: 'Issue 2 Publish', date: new Date(2026, 11, 26) },
+  { short: 'Dec 16', label: 'Issue 2 Publish', date: new Date(2026, 11, 16) },
   { short: 'Dec 31', label: 'Issue Three Close Call', date: new Date(2026, 11, 31) },
   { short: 'Jan 1st', label: 'Issue Four Open Call', date: new Date(2027, 0, 1) },
 ];
@@ -1165,9 +1166,9 @@ export default function App() {
                 A youth-led literary review curating bimonthly collections of poetry, fiction,  nonfiction, photography, and art -- editorial feedback on <em className="orange-word horizon-word">every</em> submission.
               </p>
               <div className="hero-cta-group">
-                <button className="hero-cta-primary" onClick={() => setActiveTab('digital-magazine')}>
+                <a className="hero-cta-primary" href={ISSUE_TWO_URL} target="_blank" rel="noopener noreferrer">
                   Read the Current Release <span aria-hidden="true">→</span>
-                </button>
+                </a>
                 <button className="hero-cta-open-call" onClick={() => setActiveTab('submit-links')}>
                   Open Call for Original Work
                 </button>
@@ -1185,16 +1186,12 @@ export default function App() {
             <div className="issue-card">
               <div className="issue-card-header">
                 <span className="issue-card-label">Current Release</span>
-                <span className="issue-card-season">Summer 2026</span>
+                <span className="issue-card-season">Winter 2026</span>
               </div>
-              {digitalEditions.length > 0 ? (
-                <a href={digitalEditions[0].url} target="_blank" rel="noopener noreferrer">
-                  <img src="/Issue One (2).png" alt="The Hilltop Horizon Review" className="hero-image" />
-                </a>
-              ) : (
-                <img src="/Issue One (2).png" alt="The Hilltop Horizon Review" className="hero-image" />
-              )}
-              <p className="issue-card-reader">60 pages • Digital Reader</p>
+              <a href={ISSUE_TWO_URL} target="_blank" rel="noopener noreferrer">
+                <img src="/Issue Two (1).png" alt="The Hilltop Horizon Review Issue Two" className="hero-image" />
+              </a>
+              <p className="issue-card-reader">48 pages • Digital Reader</p>
             </div>
           </div>
           </section>
