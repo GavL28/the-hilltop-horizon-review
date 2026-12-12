@@ -1628,7 +1628,7 @@ export default function App() {
             <h2 className="section-title">Issues</h2>
             <p className="editions-intro">Read each issue in our interactive digital magazine edition.</p>
             <div className="editions-grid">
-              {digitalEditions.map((edition, i) => (
+              {digitalEditions.map((edition) => (
                 <a
                   key={edition.id}
                   className="edition-card"
@@ -1637,20 +1637,26 @@ export default function App() {
                   rel="noopener noreferrer"
                 >
                   <div className="edition-card-header">
-                    <span className="edition-card-label">{i === 0 ? 'Current Release' : 'Past Issue'}</span>
+                    <span className="edition-card-label">Past Issue</span>
                     <span className="edition-card-season">{edition.title}</span>
                   </div>
                   <img src="/Issue One (2).png" alt={edition.title} className="edition-card-image" />
                   <span className="edition-card-reader">Digital Reader →</span>
                 </a>
               ))}
-              <div className="edition-card edition-card-coming">
+              <a
+                className="edition-card"
+                href={ISSUE_TWO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <div className="edition-card-header">
-                  <span className="edition-card-label">Next Release</span>
+                  <span className="edition-card-label">Current Release</span>
                   <span className="edition-card-season">Issue Two</span>
                 </div>
-                <p className="edition-coming-text">Coming Soon...</p>
-              </div>
+                <img src="/Issue Two (1).png" alt="The Hilltop Horizon Review Issue Two" className="edition-card-image" />
+                <span className="edition-card-reader">Digital Reader →</span>
+              </a>
             </div>
           </div>
         )}
