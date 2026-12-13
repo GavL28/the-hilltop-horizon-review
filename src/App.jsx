@@ -610,7 +610,7 @@ export default function App() {
   const [selectedStaff, setSelectedStaff] = useState(null);
   const [openGuidelines, setOpenGuidelines] = useState('general');
   const [guidelinesSearch, setGuidelinesSearch] = useState('');
-  const [openRole, setOpenRole] = useState('poetry');
+  const [openRole, setOpenRole] = useState('intl');
   const [selectedWorksIssue, setSelectedWorksIssue] = useState(null);
   const [selectedWorksPiece, setSelectedWorksPiece] = useState(null);
 
@@ -1987,38 +1987,43 @@ export default function App() {
             <div className="join-roles-list">
               <GuidelinesSection
                 className="join-role-section"
-                title={<span className="join-role-title"><span>Poetry Editor</span><span className="join-role-status open">2 Available</span></span>}
+                title={<span className="join-role-title"><span>Poetry Editor</span><span className="join-role-status closed">Full</span></span>}
                 isOpen={openRole === 'poetry'}
                 onToggle={() => toggleRole('poetry')}
               >
-                <p className="join-role-text">Number of this position available: Two. Edits poetry submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Communicates and works together with fellow poetry editors to select a collection of poems to be published each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in poetry is a required minimum. Experience editing poetry is a definete plus. Willingness to work and communicate with fellow editors. & more.</p>
+                <p className="join-role-text">Number of this position available: None. This position is currently full.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
-                title={<span className="join-role-title"><span>Fiction Editor</span><span className="join-role-status open">1 Available</span></span>}
+                title={<span className="join-role-title"><span>Fiction Editor</span><span className="join-role-status closed">Full</span></span>}
                 isOpen={openRole === 'fiction'}
                 onToggle={() => toggleRole('fiction')}
               >
-                <p className="join-role-text">Number of this position available: One. Edits fiction submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Communicates and works together with fellow fiction editors to select a collection of fiction pieces to be published each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in fiction is a required minimum. Experience editing fiction is a definete plus. Willingness to work and communicate with fellow editors. & more.</p>
+                <p className="join-role-text">Number of this position available: None. This position is currently full.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
-                title={<span className="join-role-title"><span>Nonfiction Editor</span><span className="join-role-status closed">Not Currently Looking For</span></span>}
+                title={<span className="join-role-title"><span>Nonfiction Editor</span><span className="join-role-status closed">Full</span></span>}
                 isOpen={openRole === 'nonfiction'}
                 onToggle={() => toggleRole('nonfiction')}
               >
-                <p className="join-role-text">Number of this position available: Closed. We are currently not accepting applications for this position.</p>
+                <p className="join-role-text">Number of this position available: None. This position is currently full.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
-                title={<span className="join-role-title"><span>Art Editor</span><span className="join-role-status open">Available</span></span>}
+                title={<span className="join-role-title"><span>Art Editor</span><span className="join-role-status closed">Full</span></span>}
                 isOpen={openRole === 'art'}
                 onToggle={() => toggleRole('art')}
               >
-                <p className="join-role-text">Number of this position available: One. Reviews artwork submissions and provides detailed, specific, and in-depth constructive feedback for every piece assigned. Works to select pieces to be published in each issue.</p>
-                <p className="join-role-text">Recommended qualifications: Experience in art is a required minimum. Experience reviewing, judging, and providing feedback on artwork is a definete plus, as well as experience in a variety of mediums. Willingness to work and communicate with fellow editors. & more.</p>
+                <p className="join-role-text">Number of this position available: None. This position is currently full.</p>
+              </GuidelinesSection>
+              <GuidelinesSection
+                className="join-role-section"
+                title={<span className="join-role-title"><span>Photography Editor</span><span className="join-role-status closed">Full</span></span>}
+                isOpen={openRole === 'photography'}
+                onToggle={() => toggleRole('photography')}
+              >
+                <p className="join-role-text">Number of this position available: None. This position is currently full.</p>
               </GuidelinesSection>
               <GuidelinesSection
                 className="join-role-section"
@@ -2028,6 +2033,15 @@ export default function App() {
               >
                 <p className="join-role-text">Number of this position available: As many as possible (NOT U.S.A., China, Japan, or South Korea). Builds regional networks, handles promotion in region, and coordinates translation or regional features abroad.</p>
                 <p className="join-role-text">Recommended Qualifications: MUST be living in a nation that The Hilltop Horizon Review does NOT have an international representative in. Fluency in the nation's language. Experience with creating promotional materials. & more.</p>
+              </GuidelinesSection>
+              <GuidelinesSection
+                className="join-role-section"
+                title={<span className="join-role-title"><span>Graphic Designer</span><span className="join-role-status open">1 Available</span></span>}
+                isOpen={openRole === 'graphic'}
+                onToggle={() => toggleRole('graphic')}
+              >
+                <p className="join-role-text">Number of this position available: One. Creates and edits visual assets for issues, social media, and promotional materials, and works with the editorial team to keep the review's look consistent.</p>
+                <p className="join-role-text">Recommended qualifications: Experience with design tools such as Canva, Adobe Illustrator, Photoshop, or InDesign. A portfolio or examples of past work is a plus. Willingness to collaborate with the team. & more.</p>
               </GuidelinesSection>
             </div>
 
