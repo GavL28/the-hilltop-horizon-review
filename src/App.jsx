@@ -335,10 +335,10 @@ const ABOUT_STATS = [
   { value: '$0', label: 'Submission is free', detail: 'Accessible to everyone' },
   { value: '7', label: 'Nations reached', detail: 'A global community and readership.' },
   { value: '2 Day Max', label: 'Communication response time', detail: 'We value your time' },
-  { value: '110', label: 'pages', detail: 'of feedback given' },
+  { value: '157', label: 'pages', detail: 'of feedback given' },
 ];
 
-const SUBMISSIONS_RECEIVED = 110;
+const SUBMISSIONS_RECEIVED = 157;
 const ISSUE_TWO_URL = 'https://heyzine.com/flip-book/0a2f43e29a.html';
 
 const countryNameFormatter = typeof Intl.DisplayNames === 'function'
